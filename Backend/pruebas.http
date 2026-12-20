@@ -1,5 +1,38 @@
-### Crear nuevo usuario
-POST http://localhost:4000/users
+@baseUrl = http://localhost:4000
+@classId = 6b2749ecd78f060b0f6ebbac
+
+# ==========================================
+# AUTH (Autenticación)
+# ==========================================
+
+### Iniciar sesión con Usuario 1
+POST {{baseUrl}}/auth
+Content-Type: application/json
+
+{
+  "email": "prueba@gmail.com",
+  "password": "adsasd23aA1_"
+}
+
+### Iniciar sesión con Usuario 2
+POST {{baseUrl}}/auth
+Content-Type: application/json
+
+{
+  "email": "prueba2@gmail.com",
+  "password": "adsasd23aA1_"
+}
+
+### Cerrar sesión
+DELETE {{baseUrl}}/auth
+
+
+# ==========================================
+# USERS (Usuarios)
+# ==========================================
+
+### Registrar Usuario 1
+POST {{baseUrl}}/users
 Content-Type: application/json
 
 {
@@ -9,17 +42,8 @@ Content-Type: application/json
   "role": "Alumno"
 }
 
-### Petición para asegurarme de estar logeado
-POST http://localhost:4000/auth
-Content-Type: application/json
-
-{
-  "email": "prueba2@gmail.com",
-  "password": "adsasd23aA1_"
-}
-
-### Usuario 2
-POST http://localhost:4000/users
+### Registrar Usuario 2
+POST {{baseUrl}}/users
 Content-Type: application/json
 
 {
@@ -29,31 +53,11 @@ Content-Type: application/json
   "role": "Alumno"
 }
 
-### Petición para asegurarme de estar logeado 2
-POST http://localhost:4000/auth
-Content-Type: application/json
+### Obtener perfil del usuario autenticado
+GET {{baseUrl}}/users/me
 
-{
-  "email": "prueba2@gmail.com",
-  "password": "adsasd23aA1_"
-}
-
-
-
-### Pruebas para Class
-POST http://localhost:4000/class
-Content-Type: application/json
-
-{
-   "name": "Matematicas",
-  "description": "Clase enfocada en álgebra y cálculo",
-  "allow_student_announcements": true
-}
-
-
-###
-
-POST http://localhost:4000/users/update
+### Actualizar datos del usuario autenticado
+POST {{baseUrl}}/users/update
 Content-Type: application/json
 
 {
@@ -62,42 +66,16 @@ Content-Type: application/json
   "password": "adsasd23aA1_"
 }
 
-###
-GET http://localhost:4000/users/me
-
-###
-DELETE http://localhost:4000/auth
-
-
-
-###
-POST http://localhost:4000/users
-Content-Type: application/json
-
-{
-  "name": "Juan",
-  "email": "prueba2@gmail.com",
-  "password": "adsasd23aA1_",
-  "role": "Alumno"
-}
-
-
-###
-GET http://localhost:4000/class
-Content-Type: application/json
-
-
-# -------- Reestablecer constraseña ---------------
-###
-POST http://localhost:4000/users/password-recovery
+### Solicitar código de recuperación de contraseña
+POST {{baseUrl}}/users/password-recovery
 Content-Type: application/json
 
 {
   "email": "riosserafiny@gmail.com"
 }
 
-###
-PATCH http://localhost:4000/users/password-reset
+### Restablecer contraseña con el código recibido
+PATCH {{baseUrl}}/users/password-reset
 Content-Type: application/json
 
 {
@@ -106,11 +84,47 @@ Content-Type: application/json
 }
 
 
-###
-#-----------------UNIRSE A UNA CLASE-----------
-POST http://localhost:4000/class/join
+# ==========================================
+# CLASSES (Clases)
+# ==========================================
+
+### Crear una nueva clase
+POST {{baseUrl}}/class
+Content-Type: application/json
+
+{
+  "name": "Matematicas",
+  "description": "Clase enfocada en álgebra y cálculo",
+  "allow_student_announcements": true
+}
+
+### Obtener las clases del usuario autenticado
+GET {{baseUrl}}/class
+Content-Type: application/json
+
+### Unirse a una clase mediante su código
+POST {{baseUrl}}/class/join
 Content-Type: application/json
 
 {
   "code": "c0CjcK"
+}
+
+
+# ==========================================
+# TASKS (Tareas)
+# ==========================================
+
+### Crear una nueva tarea en una clase (requiere ser el dueño de la clase)
+POST {{baseUrl}}/class/{{classId}}/tasks
+Content-Type: application/json
+
+{
+  "title": "Tarea 1 - Ecuaciones lineales",
+  "description": "Resolver los ejercicios del 1 al 10 de la guía de álgebra.",
+  "due_date": "2027-01-15T23:59:00.000Z",
+  "files": [
+    "/uploads/guia-algebra.pdf"
+  ],
+  "is_closed": false
 }

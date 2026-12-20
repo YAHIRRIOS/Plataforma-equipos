@@ -18,7 +18,7 @@ const taskSchema = new Schema({
   updated_at: { type: Date, default: Date.now },
 });
 
-taskSchema.pre('save', function(next) {
+taskSchema.pre('save', function (next) {
   if (this.isModified()) this.updated_at = Date.now();
   next();
 });

@@ -11,7 +11,7 @@ import { securityHeaders, rejectNoSqlOperators } from './Middlewares/security.mi
 import { router as userRoutes } from './Modules/Users/routes.js';
 import { authRouter } from './Modules/auth/routes.js';
 import { classRouter } from './Modules/class/routes.js';
-
+import { taskRouter } from './Modules/tasks/routes.js';
 const app = express();
 
 const _filename = fileURLToPath(import.meta.url);
@@ -39,5 +39,5 @@ connectdb();
 app.use('/users', userRoutes);
 app.use('/auth', authRouter);
 app.use('/class', classRouter);
-
+app.use('/class', taskRouter);
 export default app;

@@ -1,10 +1,10 @@
 import mongoose from "mongoose";
 import { Schema } from "mongoose";
-
+import { getRandomImage } from "../../../utils/randomImage.js";
 const classSchema = new Schema({
   name: { type: String, required: true },
   description: { type: String },
-  image: { type: String, default: null }, // Ruta de la imagen,
+  image: { type: String, default: getRandomImage }, // Ruta de la imagen,
   owner: { type: Schema.Types.ObjectId, ref: 'User', required: true },
   code: { type: String, required: true, unique: true }, // código para unirse
   allow_student_announcements: { type: Boolean, default: false },

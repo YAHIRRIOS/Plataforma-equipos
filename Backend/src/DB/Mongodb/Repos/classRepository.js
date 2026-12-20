@@ -72,6 +72,13 @@ export class ClassRepository {
             { new: true }
         )
     }
+
+    async ownClass(ownerId, classId) {
+        return await this.classModel.exists({
+            _id: classId,
+            owner: ownerId
+        })
+    }
 }
 
 
