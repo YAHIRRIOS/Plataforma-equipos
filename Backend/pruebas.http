@@ -1,5 +1,7 @@
 @baseUrl = http://localhost:4000
-@classId = 6b2749ecd78f060b0f6ebbac
+@classId = 6b29bffff0b81e47aa49f82e
+@taskId = 6b29c1bd9bd9f3015d0ef6d3
+@studentId = 6b25e185a0f1b9f32404ad63
 
 # ==========================================
 # AUTH (Autenticación)
@@ -128,3 +130,32 @@ Content-Type: application/json
   ],
   "is_closed": false
 }
+
+
+### Obtener todas las tareas de una clase (requiere ser estudiante de la clase)
+GET {{baseUrl}}/class/{{classId}}/tasks
+
+### Entregar una tarea como estudiante (archivo Word, PDF, imagen, RAR o ZIP)
+POST {{baseUrl}}/class/{{classId}}/tasks/{{taskId}}/submit
+Content-Type: multipart/form-data; boundary=----TaskBoundary
+
+Content-Disposition: form-data; name="file"; filename="entrega.pdf"
+Content-Type: application/pdf
+
+
+### Ver todas las entregas de una tarea (solo owner de la clase)
+GET {{baseUrl}}/class/{{classId}}/tasks/{{taskId}}/submissions
+
+### Ver mi propia entrega y calificación (solo estudiante)
+GET {{baseUrl}}/class/{{classId}}/tasks/{{taskId}}/my-submission
+
+### Asignar calificación a la entrega de un estudiante (solo owner de la clase)
+PATCH {{baseUrl}}/class/{{classId}}/tasks/{{taskId}}/submissions/{{studentId}}/grade
+Content-Type: application/json
+
+{
+  "grade": 95
+}
+
+### Descargar/ver archivo de una entrega de forma protegida (owner o el propio estudiante)
+GET {{baseUrl}}/class/{{classId}}/tasks/{{taskId}}/submissions/{{studentId}}/file

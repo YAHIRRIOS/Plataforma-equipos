@@ -1,7 +1,7 @@
 import { body, param } from 'express-validator';
 import { handleValidationErrors } from './handleValidationErrors.js';
 
-const FORBIDDEN_TASK_FIELDS = ['_id', 'class', 'created_by', 'comments', 'created_at', 'updated_at'];
+const FORBIDDEN_TASK_FIELDS = ['_id', 'class', 'created_by', 'comments', 'submissions', 'created_at', 'updated_at'];
 
 const rejectForbiddenFields = (req, res, next) => {
   const forbiddenPresent = FORBIDDEN_TASK_FIELDS.filter(
@@ -68,6 +68,56 @@ export const validateTask = [
   body('is_closed')
     .optional()
     .isBoolean().withMessage('is_closed debe ser true o false'),
+
+  handleValidationErrors
+];
+
+export const validateClassParam = [
+  param('classId')
+    .isMongoId().withMessage('El ID de la clase no es válido'),
+
+  handleValidationErrors
+];
+
+export const validateSubmitTask = [
+  param('classId')
+    .isMongoId().withMessage('El ID de la clase no es válido'),
+
+  param('taskId')
+    .isMongoId().withMessage('El ID de la tarea no es válido'),
+
+  handleValidationErrors
+];
+
+export const validateSubmissionParams = [
+  param('classId')
+    .isMongoId().withMessage('El ID de la clase no es válido'),
+
+  param('taskId')
+    .isMongoId().withMessage('El ID de la tarea no es válido'),
+
+  param('studentId')
+    .isMongoId().withMessage('El ID del estudiante no es válido'),
+
+  handleValidationErrors
+];
+
+export const validateGradeSubmission = [
+  param('classId')
+    .isMongoId().withMessage('El ID de la clase no es válido'),
+
+  param('taskId')
+    .isMongoId().withMessage('El ID de la tarea no es válido'),
+
+  param('studentId')
+    .isMongoId().withMessage('El ID del estudiante no es válido'),
+
+  body('grade')
+    .exists({ values: 'null' }).withMessage('La calificación es obligatoria')
+    .bail()
+    .custom((value) => typeof value !== 'boolean').withMessage('La calificación debe ser un número entre 0 y 100')
+    .bail()
+    .isFloat({ min: 0, max: 100 }).withMessage('La calificación debe ser un número entre 0 y 100'),
 
   handleValidationErrors
 ];

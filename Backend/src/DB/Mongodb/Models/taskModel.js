@@ -8,6 +8,13 @@ const taskSchema = new Schema({
   class: { type: Schema.Types.ObjectId, ref: 'Class', required: true },
   created_by: { type: Schema.Types.ObjectId, ref: 'User', required: true },
   due_date: { type: Date, required: true },
+  submissions: [{
+    student: { type: Schema.Types.ObjectId, ref: 'User', required: true },
+    file: { type: String, required: true }, // URL o path del archivo entregado
+    original_name: { type: String },
+    grade: { type: Number, min: 0, max: 100, default: null },
+    submitted_at: { type: Date, default: Date.now },
+  }],
   comments: [{
     user: { type: Schema.Types.ObjectId, ref: 'User' },
     message: String,
