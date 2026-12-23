@@ -16,6 +16,11 @@ export const useAuthStore = defineStore('auth', {
   },
 
   actions: {
+    clearSession() {
+      this.user = null
+      this.checked = false
+    },
+
     async verify() {
       this.loading = true
       this.error = null

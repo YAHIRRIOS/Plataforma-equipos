@@ -33,11 +33,11 @@ const router = createRouter({
 // Guard global
 router.beforeEach(async (to) => {
   const auth = useAuthStore()
-  //Verifica sesión solo si aún no fue verificada
-  if (!auth.checked) {
+  // Verifica sesión al cargar por primera vez o al navegar a rutas protegidas
+  if (!auth.checked || to.meta.requiresAuth) {
     await auth.verify()
   }
-  //Depende la ruta enteonces decido que puede o no ver el usuario
+  // Depende la ruta entonces decido qué puede o no ver el usuario
   if (to.meta.requiresAuth && !auth.user) return '/login'
   if (to.meta.requiresGuest && auth.user) return '/dashboard'
 })

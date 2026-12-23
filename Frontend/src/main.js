@@ -3,6 +3,7 @@ import { createPinia } from 'pinia'
 
 import App from './App.vue'
 import router from './router'
+import { setupAuthInterceptor } from './api/api'
 import Toast from 'vue-toastification';
 //Libreria de bootstrap
 import 'bootstrap/dist/css/bootstrap.min.css';
@@ -22,6 +23,7 @@ const app = createApp(App)
 app.use(createPinia())
 app.use(router)
 app.use(Toast)
+setupAuthInterceptor(router)
 app.component('font-awesome-icon', FontAwesomeIcon) 
 
 app.mount('#app')

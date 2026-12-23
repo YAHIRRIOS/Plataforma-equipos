@@ -24,6 +24,24 @@ export const useTaskStore = defineStore('task', {
             } finally {
                 this.loading = false
             }
+        },
+
+        async getAllClassTasks(classId) {
+            this.error = null
+            this.loading = null
+            try {
+                const allTasks = await getTasksByClass(classId)
+
+                if (allTasks) {
+                    this.tasks = null
+                    this.tasks = allTasks
+                }
+
+                return true
+            } catch (e) {
+                this.error = e.reponse?.data?.error || "Error al obtener las clases"
+                return false
+            }
         }
 
 
