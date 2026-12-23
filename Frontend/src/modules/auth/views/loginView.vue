@@ -59,17 +59,16 @@ const authStore = useAuthStore()
 // Función para manejar el submit del formulario
 const onSubmit = async () => {
   console.log('Datos del formulario:', email.value, password.value);
-  try {
-    //primero logeo y luego redirijo a la vista principal
-    await authStore.login(email.value, password.value)
-    router.replace('/')
-    toastStore.success('Bienvenido!')
-  } catch (e) {
-    console.log('Error al enviar el formulario', e);
-    toastStore.error('Correo o contraseña incorrectos')
+  //primero logeo y luego redirijo a la vista principal
+  const success = await authStore.login(email.value, password.value)
 
+  if (!success) {
+    toastStore.error(authStore.error || 'Correo o contraseña incorrectos')
+    return
   }
 
+  router.replace('/')
+  toastStore.success('Bienvenido!')
 }
 </script>
 

@@ -80,7 +80,7 @@ const onSubmit = async (classData) => {
   }
 
   toastStore.success('Clase creada con éxito');
-  route.push('/dashboard');
+  route.push('/');
 }
 
 

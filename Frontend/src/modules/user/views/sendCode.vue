@@ -35,16 +35,15 @@ import router from '@/router'
 
 
 const onSubmit = async (email) => {
-  try {
+  const success = await userStore.sendRecoveryMessage(email)
 
-    await userStore.sendRecoveryMessage(email);
-    toastStore.info('Codigo enviado')
-    router.replace('/recoveryPassword')
-    
-  } catch (error) {
-    console.error('Error al enviar el código:', error);
+  if (!success) {
     toastStore.error(userStore.error)
+    return
   }
+
+  toastStore.info('Codigo enviado')
+  router.replace('/recoveryPassword')
 };
 
 

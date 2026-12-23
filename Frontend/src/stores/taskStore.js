@@ -19,7 +19,8 @@ export const useTaskStore = defineStore('task', {
                 if (newTask) this.tasks.push(newTask)
                 return true
             } catch (e) {
-                this.error = e.response?.data?.error || "Error al crear la tarea"
+                this.error = e.response?.data?.error || e.response?.data?.message || "Error al crear la tarea"
+                return false
             } finally {
                 this.loading = false
             }

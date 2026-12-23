@@ -32,17 +32,17 @@ import router from '@/router';
 const userStore = useuserStore();
 const toastStore = useToastStore();
 
-const obSubmit = async (values) =>{
+const obSubmit = async (values) => {
     const { code, newPassword } = values
-    try{
+    const success = await userStore.updatePassword(code, newPassword)
 
-      await userStore.updatePassword(code,newPassword)
-      toastStore.info('Contraseña actualizada correctamente')
-      router.replace('/login')
-    }catch{
-      toastStore.error('Error al reestablecer la contraseña')
+    if (!success) {
+      toastStore.error(userStore.error || 'Error al reestablecer la contraseña')
+      return
     }
 
+    toastStore.info('Contraseña actualizada correctamente')
+    router.replace('/login')
 }
 
 </script>

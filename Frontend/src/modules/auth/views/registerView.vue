@@ -56,16 +56,15 @@ const authStore = useAuthStore();
 
 const onSubmit = async (values) => {
     console.log('Datos enviados: ', values)
-    try {
-        await authStore.register(values)
-        router.replace('/login')
-        toastStore.success('Usuario registrado con exito')
+    const success = await authStore.register(values)
 
-    } catch (e) {
-
-        console.log('Error al enviar el formulario', e)
+    if (!success) {
         toastStore.error(authStore.error)
+        return
     }
+
+    router.replace('/login')
+    toastStore.success('Usuario registrado con exito')
 }
 
 </script>

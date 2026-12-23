@@ -21,12 +21,12 @@ export const useuserStore = defineStore('user', {
         const authStore = useAuthStore()
         authStore.user = res.data.user
 
-        return res.data.user
-
+        return true
       } catch (e) {
         this.error =
           e.response?.data?.error ||
           'Error al actualizar los datos'
+        return false
       } finally {
         this.loading = false
       }
@@ -40,15 +40,13 @@ export const useuserStore = defineStore('user', {
 
         console.log('Código enviado:', res)
 
-        return res
-
+        return true
       } catch (e) {
         this.error = e.response?.data?.error || 'Error al enviar el código'
 
         console.error('Error enviando código:', e)
 
-        throw e
-
+        return false
       } finally {
         this.loading = false
       }
@@ -58,13 +56,12 @@ export const useuserStore = defineStore('user', {
       this.loading = true
 
       try {
-        const res = await passwordReset(code, newPassword);
-        return res
-
+        await passwordReset(code, newPassword)
+        return true
       } catch (e) {
-        this.error = e.response?.data?.error || 'Error al enviar el codigo'
+        this.error = e.response?.data?.error || 'Error al reestablecer la contraseña'
 
-        throw e
+        return false
       } finally {
         this.loading = false
       }

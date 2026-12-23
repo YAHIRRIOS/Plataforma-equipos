@@ -15,8 +15,10 @@ export const useClassStore = defineStore('class', {
                 const res = await apigetClasses()
                 console.log("Clases desde getClasses", res)
                 this.classes = res.data.ownerClasses
+                return true
             } catch (e) {
                 this.error = e.response?.data?.error || 'Error al cargar las clases'
+                return false
             } finally {
                 this.loading = false
             }
@@ -31,7 +33,7 @@ export const useClassStore = defineStore('class', {
 
                 return true
             } catch (e) {
-                this.error = e.response?.data?.error
+                this.error = e.response?.data?.error || e.response?.data?.message || 'Error al crear la clase'
                 return false
             } finally {
                 this.loading = false
@@ -45,10 +47,11 @@ export const useClassStore = defineStore('class', {
                 const res = await apiJoinClass(classData)
 
                 console.log(res.data.message ?? 'No llego mensaje')
-
+                return true
             } catch (e) {
                 console.log('Error desde el store:', e)
                 this.error = e.response?.data?.message || e.response?.data?.error || 'Error al unirse a la clase'
+                return false
             } finally {
                 this.loading = false
             }

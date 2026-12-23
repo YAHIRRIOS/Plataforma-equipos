@@ -22,8 +22,10 @@ export const useAuthStore = defineStore('auth', {
       try {
         const res = await checkAuth()
         this.user = res.data.user
+        return true
       } catch {
         this.user = null
+        return false
       } finally {
         this.loading = false
         this.checked = true
@@ -41,10 +43,11 @@ export const useAuthStore = defineStore('auth', {
         this.user = res.data.user
         //marca el usuario como autenticado
         this.checked = true
+        return true
       } catch (e) {
         this.user = null
         this.error = e.response?.data?.error || 'Correo o contraseña incorrectos'
-        throw e
+        return false
       } finally {
         this.loading = false
       }
@@ -56,8 +59,10 @@ export const useAuthStore = defineStore('auth', {
 
       try {
         await apiRegister(userData)
+        return true
       } catch (e) {
         this.error = e.response?.data?.error || 'Error al crear la cuenta'
+        return false
       } finally {
         this.loading = false
       }
@@ -70,6 +75,10 @@ export const useAuthStore = defineStore('auth', {
         this.user = null
         //cambio autenticado a falso 
         this.checked = false
+        return true
+      } catch (e) {
+        this.error = e.response?.data?.error || 'Error al cerrar sesión'
+        return false
       } finally {
         this.loading = false
       }

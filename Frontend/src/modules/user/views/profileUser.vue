@@ -61,13 +61,14 @@ onMounted(()=>{
   }
 })
 const onSubmit = async (values) => {
-  try {
-    await userStore.updateUser(values)
+  const success = await userStore.updateUser(values)
 
-    toastStore.info('Datos actualizados correctamente')
-  } catch (error) {
-    console.error('Error al actualizar el usuario:', error)
+  if (!success) {
+    toastStore.error(userStore.error)
+    return
   }
+
+  toastStore.info('Datos actualizados correctamente')
 }
 
 

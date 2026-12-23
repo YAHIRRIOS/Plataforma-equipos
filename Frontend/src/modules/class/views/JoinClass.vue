@@ -40,20 +40,16 @@ const cancel = () => {
     route.back()
 }
 const onSubmit = async (classData) => {
+    const success = await classStore.addStudentToClass(classData)
 
-    try {
-
-        await classStore.addStudentToClass(classData)
-        console.log('Datos enviados: ', classData)
-        toastStore.success('Te has unido a la clase con éxito')
-        route.push('/dashboard')
-
-    } catch (e) {
-
-        console.error(e)
+    if (!success) {
         toastStore.error(classStore.error)
-
+        return
     }
+
+    console.log('Datos enviados: ', classData)
+    toastStore.success('Te has unido a la clase con éxito')
+    route.push('/')
 }
 
 </script>
