@@ -22,7 +22,7 @@ export const useAuthStore = defineStore('auth', {
       try {
         const res = await checkAuth()
         this.user = res.data.user
-      } catch{
+      } catch {
         this.user = null
       } finally {
         this.loading = false
@@ -37,7 +37,7 @@ export const useAuthStore = defineStore('auth', {
       try {
         const res = await apiLogin(email, password)
         //Hago esto para evitar guardar en user el mensaje del front y solo guardar el
-        console.log("Esto viene del login",res.data)
+        console.log("Esto viene del login", res.data)
         this.user = res.data.user
         //marca el usuario como autenticado
         this.checked = true
@@ -58,7 +58,6 @@ export const useAuthStore = defineStore('auth', {
         await apiRegister(userData)
       } catch (e) {
         this.error = e.response?.data?.error || 'Error al crear la cuenta'
-        throw e
       } finally {
         this.loading = false
       }

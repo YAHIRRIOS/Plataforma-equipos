@@ -28,8 +28,11 @@ export const useClassStore = defineStore('class', {
                 const res = await apiCreateClass(classData)
                 const newClass = res.data.ownerClasses?.[0]
                 if (newClass) this.classes.push(newClass)
+
+                return true
             } catch (e) {
                 this.error = e.response?.data?.error
+                return false
             } finally {
                 this.loading = false
             }
@@ -46,7 +49,6 @@ export const useClassStore = defineStore('class', {
             } catch (e) {
                 console.log('Error desde el store:', e)
                 this.error = e.response?.data?.message || e.response?.data?.error || 'Error al unirse a la clase'
-                throw e
             } finally {
                 this.loading = false
             }

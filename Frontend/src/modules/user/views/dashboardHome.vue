@@ -8,16 +8,16 @@
     <!--Muestro clases si es que hay -->
     <div v-else-if="classes.length" class="classes">
       <div v-for="clase in classes" :key="clase._id" class="class-card">
-          <router-link ref="/">
-            <div class="link">
-              <h3>{{ clase.name }}</h3>
-              <p v-if="clase.owner"> {{ clase.owner.name }}</p>
-              <hr>
-              <p>{{ clase.description }}</p>
-              <img :src="`${API_URL}${clase.image}`" alt="Imagen de la clase" />
-            </div>
+        <router-link :to="{ name: 'Details', params: { id: clase._id } }">
+          <div class="link">
+            <h3>{{ clase.name }}</h3>
+            <p v-if="clase.owner"> {{ clase.owner.name }}</p>
+            <hr>
+            <p>{{ clase.description }}</p>
+            <img :src="`${API_URL}${clase.image || '/uploads/img/default1.jpeg'}`" alt="Imagen de la clase" />
+          </div>
         </router-link>
-        </div>
+      </div>
     </div>
 
     <div v-else>No tienes clases registradas.</div>

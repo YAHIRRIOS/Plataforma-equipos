@@ -11,15 +11,15 @@
       <Form :validation-schema="schemaAuth" @submit="onSubmit">
         <div class="field">
           <label for="email">Correo</label>
-          <Field autocomplete="current-email" v-model="email" id="email" name="email" type="email" placeholder="" class="input"
-          />
+          <Field autocomplete="current-email" v-model="email" id="email" name="email" type="email" placeholder=""
+            class="input" />
           <ErrorMessage name="email" class="error" />
         </div>
 
         <div class="field">
           <label for="password">Contraseña</label>
-          <Field autocomplete="current-password" v-model="password" id="password" name="password" type="password" class="input"
-          />
+          <Field autocomplete="current-password" v-model="password" id="password" name="password" type="password"
+            class="input" />
           <ErrorMessage name="password" class="error" />
         </div>
 
@@ -62,11 +62,11 @@ const onSubmit = async () => {
   try {
     //primero logeo y luego redirijo a la vista principal
     await authStore.login(email.value, password.value)
-    router.replace('/dashboard')
+    router.replace('/')
     toastStore.success('Bienvenido!')
   } catch (e) {
-      console.log('Error al enviar el formulario', e);
-      toastStore.error('Correo o contraseña incorrectos')
+    console.log('Error al enviar el formulario', e);
+    toastStore.error('Correo o contraseña incorrectos')
 
   }
 
@@ -75,10 +75,11 @@ const onSubmit = async () => {
 
 
 <style scoped>
-.logo img{
+.logo img {
   width: 200px;
   border-radius: 20%;
 }
+
 .login-wrapper {
   min-height: 100vh;
   display: flex;
@@ -92,7 +93,7 @@ const onSubmit = async () => {
   width: 360px;
   padding: 32px 28px;
   border-radius: 10px;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
   text-align: center;
 }
 
@@ -183,5 +184,4 @@ const onSubmit = async () => {
   font-size: 13px;
   color: #dc2626;
 }
-
 </style>

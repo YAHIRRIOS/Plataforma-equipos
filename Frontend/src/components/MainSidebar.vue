@@ -7,7 +7,7 @@
     </div>
 
     <div class="logo">
-      <router-link to="/dashboard">
+      <router-link to="/">
         <img src="/images/Logo.jpg" alt="Logo">
       </router-link>
     </div>

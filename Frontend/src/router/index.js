@@ -12,10 +12,17 @@ const router = createRouter({
 
     {
       path: '/', name: 'dashboard', component: () => import('@/modules/user/views/usersMain.vue'), meta: { requiresAuth: true }, children: [
-        { path: 'dashboard', name: 'Dasboard-home', component: () => import('@/modules/user/views/dashboardHome.vue') },
+        { path: '', name: 'Dasboard-home', component: () => import('@/modules/user/views/dashboardHome.vue') },
         { path: 'classes/create', name: 'classes-create', component: () => import('@/modules/class/views/CreateClass.vue') },
         { path: 'classes/join', name: 'classes-join', component: () => import('@/modules/class/views/JoinClass.vue') },
-        { path: 'classes/classDetails', name: 'classesDeetails', component: () => import('@/modules/class/views/ClassDetails.vue') },
+        {
+          path: 'classes/Details/:id', component: () => import('@/modules/class/views/ClassDetails.vue'),
+          children: [
+            { path: '', name: 'Details', component: () => import('@/modules/class/views/ClassHome.vue') },
+            { path: 'tasks', name: 'classTasks', component: () => import('@/modules/tasks/ClassTasks.vue') },
+            { path: 'members', name: 'classMembers', component: () => import('@/modules/class/views/ClassMembers.vue') }
+          ]
+        },
         { path: 'users/perfil', name: 'perfil', component: () => import('@/modules/user/views/profileUser.vue') }
       ]
     }

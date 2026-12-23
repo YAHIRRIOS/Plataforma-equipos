@@ -27,9 +27,6 @@ export const useuserStore = defineStore('user', {
         this.error =
           e.response?.data?.error ||
           'Error al actualizar los datos'
-
-        throw e
-
       } finally {
         this.loading = false
       }
@@ -56,19 +53,19 @@ export const useuserStore = defineStore('user', {
         this.loading = false
       }
     },
-    async updatePassword(code, newPassword){
+    async updatePassword(code, newPassword) {
       this.error = null
       this.loading = true
 
-      try{
+      try {
         const res = await passwordReset(code, newPassword);
         return res
 
-      }catch(e){
-      this.error = e.response?.data?.error || 'Error al enviar el codigo'
-      
-      throw e
-      }finally{
+      } catch (e) {
+        this.error = e.response?.data?.error || 'Error al enviar el codigo'
+
+        throw e
+      } finally {
         this.loading = false
       }
     }

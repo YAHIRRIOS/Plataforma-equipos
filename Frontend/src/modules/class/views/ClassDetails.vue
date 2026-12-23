@@ -1,12 +1,10 @@
 <template>
-    <div>
-Ya funciona
+    <div class="class-layout">
+        <NavegationClass />
+        <router-view />
     </div>
 </template>
+
 <script setup>
-
-</script >
-
-<style scoped>
-
-</style>
+import NavegationClass from '@/components/NavegationClass.vue'
+</script>
